@@ -12,13 +12,31 @@ const unsigned int shiplen = 3;
  */
 void set_ships(unsigned int num)
 {
-	(void)num;
+	for (unsigned int i = 0; i < num;) {
+		int ret = place_ship(rand() % xsize + 1, rand() % ysize + 1,
+				     rand() % 2);
+
+		if (ret == 1) {
+			i++;
+		}
+	}
 }
 
 /* Task b: print the game field
  */
 void print_field(void)
 {
+	for (unsigned int y = 0; y < ysize; y++) {
+		for (unsigned int x = 0; x < xsize; x++) {
+			if (is_visible(x, y)) {
+				printf("%c", is_ship(x, y));
+			} else {
+				printf("?");
+			}
+		}
+
+		printf("\n");
+	}
 }
 
 /* Task c: Ask coordinates (two integers) from user, and shoot the location.
@@ -27,7 +45,22 @@ void print_field(void)
  */
 int shoot(void)
 {
-	return -1; // replace this
+	unsigned int x, y;
+
+	scanf("%d %d", &x, & y);
+
+	if (x > xsize - 1 || y > ysize - 1) {
+		return -1;
+	}
+
+	unsigned int res = 0;
+	if (is_ship(x, y) == '+') {
+		hit_ship(x, y);
+		res = 1;
+	}
+
+	checked(x, y);
+	return res;
 }
 
 /* Task d: Returns 1 if game is over (all ships are sunk), or 0 if there
@@ -37,6 +70,14 @@ int shoot(void)
  */
 int game_over(unsigned int num)
 {
-	(void)num;
-	return 0; // replace this
+	for (unsigned int y = 0; y < ysize; y++) {
+		for (unsigned int x = 0; x < xsize; x++) {
+			if (is_ship(x, y) == '+') {
+				return 0;
+			}
+		}
+
+	}
+
+	return 1;
 }
