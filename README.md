@@ -31,8 +31,10 @@ You can find the course material here:
 3. Do the exercises (found in the `exercises` folder) when you encounter them in the material.
 4. Run `make run-main` to see your source in action.
 5. Run `make run-test` to check your solutions.
-6. Pass all the tests.
-7. Keep going!
+6. Run `make` to run both commands above.
+7. Run `make clean` to clean up artifacts.
+8. Pass all the tests.
+9. Keep going!
 
 ## License
 
